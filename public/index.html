@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Loja Virtual</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-4">
+
+        <h1 class="text-center mb-4"><i class="bi bi-shop"></i> Loja Virtual</h1>
+
+        <!-- Formulário -->
+        <div class="card p-3 mb-4">
+            <form id="formProduto" class="row g-3" enctype="multipart/form-data">
+                <input type="hidden" id="id">
+
+                <div class="col-md-3">
+                    <input type="text" id="nome" class="form-control" placeholder="Nome" required>
+                </div>
+
+                <div class="col-md-2">
+                    <input type="text" id="preco" class="form-control" placeholder="Preço" required>
+                </div>
+
+                <div class="col-md-3">
+                    <textarea id="descricao" class="form-control" placeholder="Descrição" rows="1" required></textarea>
+                </div>
+
+                <div class="col-md-4">
+                    <input type="file" id="imagem" class="form-control" accept="image/*">
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary w-100">
+                        <i class="bi bi-save"></i> Salvar Produto
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabela de produtos -->
+        <table class="table table-striped table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Imagem</th>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaProdutos"></tbody>
+        </table>
+
+        <!-- Carrinho -->
+        <div class="card mt-4 p-3">
+            <h3><i class="bi bi-cart4"></i> Carrinho</h3>
+            <ul id="listaCarrinho" class="list-group mb-3"></ul>
+            <h5>Total: R$ <span id="total">0</span></h5>
+            <button class="btn btn-danger mt-2" onclick="limparCarrinho()">
+                <i class="bi bi-trash"></i> Limpar Carrinho
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3">
+        <div id="toast" class="toast align-items-center text-bg-success border-0">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMsg"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts/script.js"></script>
+</body>
+
+</html>
